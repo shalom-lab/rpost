@@ -1,13 +1,19 @@
 {
   "account": "epi-stats",
   "sourceRepo": "shalom-lab/wechat-mp-articles",
-  "updatedAt": "2026-11-25T02:24:34.261Z",
   "files": [
-    "图文-双列.html",
-    "图文-双列.inject.js",
-    "图文-单列.html",
-    "图文-单列.inject.js",
-    "贴图-单列.html",
-    "贴图-单列.inject.js"
-  ]
+    "图文-for图文.html",
+    "图文-for图文.inject.js",
+    "图文-for贴图.html",
+    "图文-for贴图.inject.js",
+    "贴图-for图文.html",
+    "贴图-for图文.inject.js",
+    "贴图-for贴图.html",
+    "贴图-for贴图.inject.js",
+    "混合-for图文.html",
+    "混合-for图文.inject.js",
+    "混合-for贴图.html",
+    "混合-for贴图.inject.js"
+  ],
+  "updatedAt": "2026-12-05T08:30:08.331Z"
 }
