@@ -1,7 +1,7 @@
 {
   "account": "epi-stats",
   "sourceUpdatedAt": "2026-11-30T03:50:44.590Z",
-  "generatedAt": "2026-12-14T07:32:15.923Z",
+  "generatedAt": "2026-12-15T05:27:27.877Z",
   "categories": [
     {
       "name": "R语言基础",
@@ -244,21 +244,6 @@
       "displayTitle": "在线预测模型",
       "includeInToc": true,
       "enrichedAt": "2026-11-19T14:10:52.474Z"
-    },
-    {
-      "content_url": "https://mp.weixin.qq.com/s/5RQK5sNcmVMI9jXKsGPBHA",
-      "title": "流量祭品",
-      "publishedDate": "2025-07-31",
-      "publishedAt": "2025-07-31T10:30:45.000Z",
-      "content_type_label": "图文",
-      "item_show_type": 0,
-      "publish_type_label": "群发",
-      "publish_type": 101,
-      "digest": "李国香对着电脑屏幕露出了满意的笑容。她刚刚编辑完的视频标题是《震惊！某高校女生竟在公共场合做出这种事！",
-      "category": "其他类目",
-      "displayTitle": "流量祭品",
-      "includeInToc": true,
-      "enrichedAt": "2026-11-19T14:16:00.000Z"
     },
     {
       "content_url": "https://mp.weixin.qq.com/s/uyrNil-b4_ZatL73DOMnBQ",
@@ -606,36 +591,6 @@
       "enrichedAt": "2026-11-19T14:10:52.475Z"
     },
     {
-      "content_url": "https://mp.weixin.qq.com/s/yhKVt0NPkdhL3IUCNFxIbg",
-      "title": "微思文稿-国产免费数据可视化文稿制作软件",
-      "publishedDate": "2022-10-09",
-      "publishedAt": "2022-10-09T10:00:03.000Z",
-      "content_type_label": "图文",
-      "item_show_type": 0,
-      "publish_type_label": "群发",
-      "publish_type": 101,
-      "digest": "零基础零代码免费在线制作echarts图表。拖拽式布局,点击式操作,5秒出图,一键分享。",
-      "category": "微思文稿",
-      "displayTitle": "微思文稿",
-      "includeInToc": true,
-      "enrichedAt": "2026-11-19T14:10:52.475Z"
-    },
-    {
-      "content_url": "https://mp.weixin.qq.com/s/9jml8bdUB8U-8vQhrXPQog",
-      "title": "产品特色及使用介绍(视频)",
-      "publishedDate": "2022-10-09",
-      "publishedAt": "2022-10-09T10:00:03.000Z",
-      "content_type_label": "图文",
-      "item_show_type": 0,
-      "publish_type_label": "群发",
-      "publish_type": 101,
-      "digest": "微思文稿-国产PPT，速来围观！！！",
-      "category": "微思文稿",
-      "displayTitle": "微思文稿",
-      "includeInToc": true,
-      "enrichedAt": "2026-11-19T14:10:52.475Z"
-    },
-    {
       "content_url": "https://mp.weixin.qq.com/s/LrD2PVTkYXMagmH_iwT1rQ",
       "title": "​R语言如何选择某些列生成新数据集",
       "publishedDate": "2022-09-27",
@@ -711,10 +666,10 @@
       "enrichedAt": "2026-11-19T14:10:52.475Z"
     }
   ],
-  "article_count": 45,
+  "article_count": 42,
   "counts": {
-    "图文": 36,
+    "图文": 33,
     "贴图": 9,
-    "混合": 45
+    "混合": 42
   }
 }
