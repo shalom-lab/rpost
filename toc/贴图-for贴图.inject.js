@@ -96,7 +96,7 @@
   const br = () => schema.nodes.hardbreak.create();
   const uid = () => 'id' + Math.random().toString(36).slice(2, 10);
   const linkText = (it) =>
-    schema.text(it.title, [
+    schema.text("○ " + it.title, [
       schema.marks.link.create({
         href: it.href,
         itemShowType: String(it.itemShowType),
@@ -107,7 +107,7 @@
   const nodes = [];
   groups.forEach((g, gi) => {
     if (gi) nodes.push(br(), br());
-    nodes.push(schema.text(g.category));
+    nodes.push(schema.text("✦ " + g.category));
     (g.items || []).forEach((it) => {
       nodes.push(br(), linkText(it));
     });
