@@ -97,6 +97,21 @@
         "title": "字符串处理",
         "href": "https://mp.weixin.qq.com/s/4PLONFJTr_38UGBFvpTj-A",
         "itemShowType": "8"
+      },
+      {
+        "title": "变量分组",
+        "href": "https://mp.weixin.qq.com/s/MvecfX7mn3icCrWi64EMfw",
+        "itemShowType": "0"
+      },
+      {
+        "title": "变量分组",
+        "href": "https://mp.weixin.qq.com/s/qlp2imfFh2s5RQJw7fliyg",
+        "itemShowType": "8"
+      },
+      {
+        "title": "数据清洗函数",
+        "href": "https://mp.weixin.qq.com/s/x_xzCj_LtlXySiNBCI-yBw",
+        "itemShowType": "8"
       }
     ]
   },
@@ -106,6 +121,11 @@
       {
         "title": "AI复刻R图表",
         "href": "https://mp.weixin.qq.com/s/GyfMtaQhClcR0gu3ID_rrQ",
+        "itemShowType": "0"
+      },
+      {
+        "title": "d/p/q/r 函数",
+        "href": "https://mp.weixin.qq.com/s/Y0_Ve_AQMUhso-L0PTlXRA",
         "itemShowType": "0"
       }
     ]
@@ -177,6 +197,11 @@
         "title": "因果科普书",
         "href": "https://mp.weixin.qq.com/s/4DYfhPm5ho4AkwUTWHywPg",
         "itemShowType": "8"
+      },
+      {
+        "title": "疼痛分数比较",
+        "href": "https://mp.weixin.qq.com/s/GN68GymDutHFekLp1-gfhA",
+        "itemShowType": "0"
       }
     ]
   },
@@ -202,6 +227,11 @@
         "title": "AI复刻R图表",
         "href": "https://mp.weixin.qq.com/s/jDNZUnfO1pdGBJLOhTEK7g",
         "itemShowType": "8"
+      },
+      {
+        "title": "复刻 R 图表",
+        "href": "https://mp.weixin.qq.com/s/6dS-1uP0dLYEXRuVzIv6XQ",
+        "itemShowType": "0"
       }
     ]
   },

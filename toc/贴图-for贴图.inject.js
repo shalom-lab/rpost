@@ -27,6 +27,16 @@
         "title": "字符串处理",
         "href": "https://mp.weixin.qq.com/s/4PLONFJTr_38UGBFvpTj-A",
         "itemShowType": "8"
+      },
+      {
+        "title": "变量分组",
+        "href": "https://mp.weixin.qq.com/s/qlp2imfFh2s5RQJw7fliyg",
+        "itemShowType": "8"
+      },
+      {
+        "title": "数据清洗函数",
+        "href": "https://mp.weixin.qq.com/s/x_xzCj_LtlXySiNBCI-yBw",
+        "itemShowType": "8"
       }
     ]
   },

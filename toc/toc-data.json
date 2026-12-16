@@ -1,7 +1,7 @@
 {
   "account": "epi-stats",
-  "sourceUpdatedAt": "2026-11-30T03:50:44.590Z",
-  "generatedAt": "2026-12-15T05:27:27.877Z",
+  "sourceUpdatedAt": "2026-12-16T03:29:27.926Z",
+  "generatedAt": "2026-12-16T03:29:29.178Z",
   "categories": [
     {
       "name": "R语言基础",
@@ -35,6 +35,96 @@
     }
   ],
   "articles": [
+    {
+      "content_url": "https://mp.weixin.qq.com/s/x_xzCj_LtlXySiNBCI-yBw",
+      "title": "R 数据清洗函数地图：12个常用函数，按任务查用",
+      "publishedDate": "2026-12-15",
+      "publishedAt": "2026-12-15T06:54:24.000Z",
+      "content_type_label": "贴图",
+      "item_show_type": 8,
+      "publish_type_label": "发布",
+      "publish_type": 1,
+      "digest": "大家好，欢迎来到 R语言与可视化。\n\n#R语言入门 #R语言速成 #新手学R语言 #R语言教程 #R作图 #R数据分析\n\n拿到一张数据表，常见任务往往是选出要用的行列、处理重复记录、统一缺失标记，再检查数值与类型。这期把12个常用函数整理成三张速查卡，每项都有极短代码和结果。先找任务，再查函数，不用从头翻教程。\n\n1️⃣ 行列整理：先确定留下什么\n\nselect选列，filter选行；distinct删除重复行，arrange改变行的顺序。第一张图的四个例子使用同一张模拟表，分别独立运行，方便对照。输出以“表”标注，括号中的两个值代表一行的x与y。\n\n注意，filter只留下条件为TRUE的行；distinct(d)比较整行，如果只按编号去重，应先确认同一编号的多行是不是合法的重复测量。本地数据排序时，arrange会把NA放在末尾。\n\n2️⃣ 缺失处理：先分清转、补、删\n\nna_if把指定值转成NA，replace_na用指定常量补缺失，coalesce逐个位置从多个输入中取第一个非缺失值，drop_na则删除指定检查范围内含缺失的行。第二张图中，drop_na没有指定列，因此检查整张表。\n\n转缺失、补值、删行，是三个不同动作。0可能是真实测量，也可能是约定的缺失编码；先看数据说明，再决定是否转换。图中补0只是语法演示，不是通用的数据处理建议。\n\n3️⃣ 数值与类型：让规则写得清楚\n\nas.numeric把数字文本转成数值，if_else按条件选择结果，pmin与pmax分别演示逐元素限制上界和下界。第三张图的后三项使用同一个输入，结果变化一眼可比。阈值只是示例，真实清洗规则要依据变量含义确定。\n\n转换类型前尤其要检查编号与因子：编号可能需要保留前导零，因子直接转数值会得到内部编码。清洗前保留原始数据，清洗后对照行数、类型和缺失数量，确认变化符合预期。\n\n把任务和函数对应起来，每次清洗就有了清晰的入口。\n\n欢迎关注「R语言与可视化」公众号，陪你一起提升数据分析能力。",
+      "category": "R语言基础",
+      "displayTitle": "数据清洗函数",
+      "includeInToc": true,
+      "enrichedAt": "2026-12-16T03:29:25.807Z"
+    },
+    {
+      "content_url": "https://mp.weixin.qq.com/s/6dS-1uP0dLYEXRuVzIv6XQ",
+      "title": "DeepSeek Harness 插件，复刻任意 R 图表？",
+      "publishedDate": "2026-12-15",
+      "publishedAt": "2026-12-15T03:32:36.000Z",
+      "content_type_label": "图文",
+      "item_show_type": 0,
+      "publish_type_label": "群发",
+      "publish_type": 101,
+      "digest": "看论文或报告时，碰到一张布局和配色都喜欢的图，有时我只想先画出一个相似的版本。能不能把图直接发给模型，让它复刻出来？我挑了两张参考图试了一遍。",
+      "category": "R语言作图",
+      "displayTitle": "复刻 R 图表",
+      "includeInToc": true,
+      "enrichedAt": "2026-12-16T03:29:25.807Z"
+    },
+    {
+      "content_url": "https://mp.weixin.qq.com/s/qlp2imfFh2s5RQJw7fliyg",
+      "title": "R语言给变量重新分组：从 ifelse 到 case_w",
+      "publishedDate": "2026-12-14",
+      "publishedAt": "2026-12-14T03:36:05.000Z",
+      "content_type_label": "贴图",
+      "item_show_type": 8,
+      "publish_type_label": "群发",
+      "publish_type": 101,
+      "digest": "体检表要交三列文字，我一开始以为就是给变量换个标签。\n\nBMI 按四档切：偏瘦、正常、超重、肥胖。用嵌套 ifelse 写，少看一个等号就全错。比如把“大于等于18.5”写成“小于等于”，18.5 本来该算正常，硬被标成偏瘦。更烦的是，这些错函数根本不报错。\n\n后来碰到血压，得同时看收缩压和舒张压，取更高那一档。这时我才换到 case_when()——它从上往下判断，第一条成立就停。\n\n但坑还在。我把“正常高值”写在最上面，结果 186/100 这种明明够 3 级的，也被提前那句截胡，全成了正常高值。所以高档必须放前面。\n\n还有个坑是缺失值。case_when() 遇到 NA 不算成立，会掉进 .default。我拿收缩压缺失、舒张压 70 那行试，没单独处理就变成了“正常”。所以缺失得单独写成 NA。\n\n最后性别编码也是这道理：1、2 改成男女，9 代表拒答，真缺失还是 NA，得分开写。\n\n多档、还要看两列时，高档放前面，缺失单独写。别让默认挡住真正的空值。",
+      "category": "R语言基础",
+      "displayTitle": "变量分组",
+      "includeInToc": true,
+      "enrichedAt": "2026-12-16T03:29:25.807Z"
+    },
+    {
+      "content_url": "https://mp.weixin.qq.com/s/MvecfX7mn3icCrWi64EMfw",
+      "title": "R语言给变量重新分组：从 ifelse 到 case_when",
+      "publishedDate": "2026-12-14",
+      "publishedAt": "2026-12-14T03:32:28.000Z",
+      "content_type_label": "图文",
+      "item_show_type": 0,
+      "publish_type_label": "群发",
+      "publish_type": 101,
+      "digest": "BMI 切四档、血压同时看两列、1/2 改成男/女：嵌套 ifelse 容易把边界写错，case_when 从上往下匹配，缺失要单独留成 NA。",
+      "category": "R语言基础",
+      "displayTitle": "变量分组",
+      "includeInToc": true,
+      "enrichedAt": "2026-12-16T03:29:25.808Z"
+    },
+    {
+      "content_url": "https://mp.weixin.qq.com/s/Y0_Ve_AQMUhso-L0PTlXRA",
+      "title": "R语言 d/p/q/r 四个函数：查临界值、算 P 值、造模拟数据",
+      "publishedDate": "2026-12-09",
+      "publishedAt": "2026-12-09T03:57:13.000Z",
+      "content_type_label": "图文",
+      "item_show_type": 0,
+      "publish_type_label": "群发",
+      "publish_type": 101,
+      "digest": "不翻表查正态 1.96，用 pt 把 t 检验的双侧 P 值对上，再用 rnorm 造一批模拟数。计数问「至少 k 个」时要退一格。",
+      "category": "AI数据分析",
+      "displayTitle": "d/p/q/r 函数",
+      "includeInToc": true,
+      "enrichedAt": "2026-12-16T03:29:25.808Z"
+    },
+    {
+      "content_url": "https://mp.weixin.qq.com/s/GN68GymDutHFekLp1-gfhA",
+      "title": "R语言：同一批人测了三次，分数还不正态，怎么比？",
+      "publishedDate": "2026-12-07",
+      "publishedAt": "2026-12-07T04:48:06.000Z",
+      "content_type_label": "图文",
+      "item_show_type": 0,
+      "publish_type_label": "群发",
+      "publish_type": 101,
+      "digest": "术前、术后1天、术后7天的疼痛分偏态，又是同一批人：用 friedman.test()，再做两两 Wilcoxon 并校正 p 值。",
+      "category": "流行病学",
+      "displayTitle": "疼痛分数比较",
+      "includeInToc": true,
+      "enrichedAt": "2026-12-16T03:29:25.808Z"
+    },
     {
       "content_url": "https://mp.weixin.qq.com/s/jDNZUnfO1pdGBJLOhTEK7g",
       "title": "你敢信？AI复刻的R图表比原图还真，效率拉",
@@ -666,10 +756,10 @@
       "enrichedAt": "2026-11-19T14:10:52.475Z"
     }
   ],
-  "article_count": 42,
+  "article_count": 48,
   "counts": {
-    "图文": 33,
-    "贴图": 9,
-    "混合": 42
+    "图文": 37,
+    "贴图": 11,
+    "混合": 48
   }
 }

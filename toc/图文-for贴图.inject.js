@@ -72,6 +72,11 @@
         "title": "批量读Excel",
         "href": "https://mp.weixin.qq.com/s/po3r6ywFEQCvHgJciNgi7g",
         "itemShowType": "0"
+      },
+      {
+        "title": "变量分组",
+        "href": "https://mp.weixin.qq.com/s/MvecfX7mn3icCrWi64EMfw",
+        "itemShowType": "0"
       }
     ]
   },
@@ -81,6 +86,11 @@
       {
         "title": "AI复刻R图表",
         "href": "https://mp.weixin.qq.com/s/GyfMtaQhClcR0gu3ID_rrQ",
+        "itemShowType": "0"
+      },
+      {
+        "title": "d/p/q/r 函数",
+        "href": "https://mp.weixin.qq.com/s/Y0_Ve_AQMUhso-L0PTlXRA",
         "itemShowType": "0"
       }
     ]
@@ -142,6 +152,11 @@
         "title": "后门路径",
         "href": "https://mp.weixin.qq.com/s/pY3zZiGXSNDQnj4b37fExA",
         "itemShowType": "0"
+      },
+      {
+        "title": "疼痛分数比较",
+        "href": "https://mp.weixin.qq.com/s/GN68GymDutHFekLp1-gfhA",
+        "itemShowType": "0"
       }
     ]
   },
@@ -161,6 +176,11 @@
       {
         "title": "图表复刻",
         "href": "https://mp.weixin.qq.com/s/St1weLL710Tkjaou3JsmGg",
+        "itemShowType": "0"
+      },
+      {
+        "title": "复刻 R 图表",
+        "href": "https://mp.weixin.qq.com/s/6dS-1uP0dLYEXRuVzIv6XQ",
         "itemShowType": "0"
       }
     ]
