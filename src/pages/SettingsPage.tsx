@@ -19,9 +19,15 @@ export default function SettingsPage() {
     setBusy(true);
     setOk(false);
     try {
-      saveSettings(settings);
       showToast("正在验证…", "info");
       const result = await probeGitHubAccess(settings);
+      if (result.ok) {
+        const previous = loadSettings();
+        if (previous.repoFull !== settings.repoFull || previous.pat !== settings.pat) {
+          await cacheClear();
+        }
+        saveSettings(settings);
+      }
       setOk(result.ok);
       showToast(result.message, result.ok ? "ok" : "error");
     } catch (reason) {
@@ -57,7 +63,7 @@ export default function SettingsPage() {
         </label>
         <div className="connection-actions">
           <button disabled={busy} onClick={testConnection}>
-            {busy ? "验证中…" : "保存并验证"}
+            {busy ? "验证中…" : "验证并保存"}
           </button>
           <button
             disabled={busy}
@@ -78,7 +84,6 @@ export default function SettingsPage() {
                 setBusy(true);
                 try {
                   await cacheClear();
-                  setOk(true);
                   showToast("已清除文章/封面本地缓存。", "ok");
                 } catch (reason) {
                   setOk(false);

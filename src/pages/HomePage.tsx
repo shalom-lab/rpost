@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import ArticlePreview from "../components/ArticlePreview";
 import { CONTENT_INDEX_CACHE_KEY, type Article, fetchIndex } from "../lib/content";
 import { CACHE_UPDATED } from "../lib/local-cache";
 import { fetchWeChatPostStates, type WeChatPostState, type WeChatPostStatus } from "../lib/wechat-posts";
 
-const STATUSES: WeChatPostStatus[] = ["未上传", "已上传", "已发表"];
+type LibraryStatus = WeChatPostStatus | "全部";
+const STATUSES: LibraryStatus[] = ["全部", "未上传", "已上传", "已发表"];
 
 function categoryClass(slug: string | undefined): string {
   const key = String(slug || "").trim();
@@ -19,27 +20,46 @@ export default function HomePage() {
   const [postStates, setPostStates] = useState<WeChatPostState[]>([]);
   const [query, setQuery] = useState("");
   const [categoriesSelected, setCategoriesSelected] = useState<string[]>([]);
-  const [activeStatus, setActiveStatus] = useState<WeChatPostStatus>("未上传");
+  const [activeStatus, setActiveStatus] = useState<LibraryStatus>("全部");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
 
   const selectedId = searchParams.get("id") || "";
 
+  const [mobile, setMobile] = useState(() => window.matchMedia("(max-width: 900px)").matches);
+  const reading = mobile && Boolean(selectedId);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 900px)");
+    const onChange = () => setMobile(media.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+  const listPosition = useRef(0);
+
+  useLayoutEffect(() => {
+    if (mobile) {
+      window.scrollTo(0, reading ? 0 : listPosition.current);
+    }
+  }, [mobile, reading]);
+
   useEffect(() => {
     let cancelled = false;
+    let generation = 0;
     async function loadArticles() {
+      const current = ++generation;
       try {
-        const [index, states] = await Promise.all([fetchIndex(), fetchWeChatPostStates()]);
-        if (!cancelled) {
+        const [index, states] = await Promise.all([fetchIndex(), fetchWeChatPostStates().catch(() => [])]);
+        if (!cancelled && current === generation) {
           setArticles(index.articles.filter((article) => article.qmd));
           setPostStates(states);
           setError("");
         }
       } catch (reason) {
-        if (!cancelled) setError(reason instanceof Error ? reason.message : "无法加载文章。");
+        if (!cancelled && current === generation) setError(reason instanceof Error ? reason.message : "无法加载文章。");
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled && current === generation) setLoading(false);
       }
     }
     void loadArticles();
@@ -67,13 +87,13 @@ export default function HomePage() {
   const statusById = useMemo(() => new Map(postStates.map((state) => [state.id, state.status])), [postStates]);
   const statusCounts = useMemo(() => STATUSES.map((status) => ({
     status,
-    count: articles.filter((article) => statusById.get(article.id) === status).length,
+    count: status === "全部" ? articles.length : articles.filter((article) => statusById.get(article.id) === status).length,
   })), [articles, statusById]);
 
   const visible = useMemo(() => {
     const keyword = query.trim().toLowerCase();
     return articles.filter((article) => {
-      if (statusById.get(article.id) !== activeStatus) return false;
+      if (activeStatus !== "全部" && statusById.get(article.id) !== activeStatus) return false;
       if (categoriesSelected.length && !categoriesSelected.includes(article.categorySlug || article.category)) return false;
       if (!keyword) return true;
       return [article.title, article.description, article.category, ...article.tags]
@@ -86,9 +106,10 @@ export default function HomePage() {
   const activeId = visible.some((item) => item.id === selectedId) ? selectedId : visible[0]?.id || "";
 
   useEffect(() => {
-    if (loading || error || activeId === selectedId) return;
+    if (loading || error || mobile || activeId === selectedId) return;
+    if (selectedId && !articles.some((item) => item.id === selectedId)) return;
     setSearchParams(activeId ? { id: activeId } : {}, { replace: true });
-  }, [loading, error, activeId, selectedId, setSearchParams]);
+  }, [loading, error, mobile, articles, activeId, selectedId, setSearchParams]);
 
   function toggleCategory(slug: string) {
     setCategoriesSelected((current) => current.includes(slug)
@@ -97,17 +118,23 @@ export default function HomePage() {
     if (listRef.current) listRef.current.scrollTop = 0;
   }
 
-  function selectStatus(status: WeChatPostStatus) {
+  function selectStatus(status: LibraryStatus) {
     setActiveStatus(status);
     if (listRef.current) listRef.current.scrollTop = 0;
   }
 
   function selectArticle(id: string) {
+    if (mobile) {
+      listPosition.current = window.scrollY;
+      setSearchParams({ id });
+      return;
+    }
     setSearchParams({ id }, { replace: true });
+    window.scrollTo(0, 0);
   }
 
   return (
-    <div className="library-split">
+    <div className={reading ? "library-split reading" : "library-split"}>
       <aside className="library-pane" aria-label="文章列表">
         <div className="library-status-tabs" role="tablist" aria-label="公众号文章状态">
           {statusCounts.map(({ status, count }) => (
@@ -148,7 +175,7 @@ export default function HomePage() {
                 setQuery(event.target.value);
                 if (listRef.current) listRef.current.scrollTop = 0;
               }}
-              placeholder="搜索标题、内容或标签…"
+              placeholder="搜索标题、摘要或标签…"
               aria-label="搜索文章"
             />
             <div className="library-category-tags" role="group" aria-label="按分类筛选，可多选">
@@ -189,6 +216,7 @@ export default function HomePage() {
                 >
                   <div className="article-meta">
                     <span>{article.date || article.id}</span>
+                    {!statusById.has(article.id) && <span>状态待同步</span>}
                     {article.categorySlug && <span title={article.category}>{article.categorySlug}</span>}
                   </div>
                   <h2 title={article.title}>{article.title}</h2>
@@ -201,8 +229,11 @@ export default function HomePage() {
       </aside>
 
       <section className="library-detail" aria-label="文章预览">
-        {activeId ? (
-          <ArticlePreview articleId={activeId} showOpenPage />
+        <button className="mobile-back" onClick={() => setSearchParams({}, { replace: true })}>
+          ← 返回文章列表
+        </button>
+        {mobile && !reading ? null : activeId ? (
+          <ArticlePreview articleId={reading ? selectedId : activeId} showOpenPage />
         ) : (
           <p className="reader-state">从左侧点一篇文章预览。</p>
         )}

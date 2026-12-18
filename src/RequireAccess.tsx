@@ -3,16 +3,14 @@ import { Link, Outlet } from "react-router-dom";
 import { LS_GH_REPO, LS_GH_TOKEN, SETTINGS_CHANGED, probeGitHubAccess } from "./lib/github";
 import { showToast } from "./lib/toast";
 
-/** Session unlock: survives route changes; cleared when Token/settings change. */
-let sessionUnlocked = false;
-
 export default function RequireAccess({ children }: { children?: ReactNode }) {
-  const [ok, setOk] = useState(sessionUnlocked);
-  const [ready, setReady] = useState(sessionUnlocked);
+  const [ok, setOk] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let generation = 0;
     let disposed = false;
+    let sessionUnlocked = false;
 
     async function check(reason: "boot" | "settings" | "focus") {
       const current = ++generation;
@@ -35,9 +33,7 @@ export default function RequireAccess({ children }: { children?: ReactNode }) {
       setOk(result.ok);
       setReady(true);
 
-      if (result.ok) {
-        if (!already) showToast(result.message || "已通过验证", "ok");
-      } else if (reason !== "focus" || already) {
+      if (!result.ok && (reason !== "focus" || already)) {
         showToast(result.message || "验证失败，请填写或更新 Token", "error");
       }
     }
@@ -54,12 +50,7 @@ export default function RequireAccess({ children }: { children?: ReactNode }) {
       void check("focus");
     }
 
-    if (sessionUnlocked) {
-      setOk(true);
-      setReady(true);
-    } else {
-      void check("boot");
-    }
+    void check("boot");
 
     window.addEventListener(SETTINGS_CHANGED, onSettingsChanged);
     window.addEventListener("storage", onStorage);

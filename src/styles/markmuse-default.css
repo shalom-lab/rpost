@@ -8,11 +8,10 @@
   max-width: 100%;
 }
 
-/* 荧光笔：预览用渐变；微信常丢掉 linear-gradient，浅实心底作兜底 */
 #markmuse h1 {
   display: table;
-  font-size: 1.65em;
-  margin: 2rem auto 1.2rem;
+  font-size: clamp(21px, 2vw, 26px);
+  margin: 1rem auto 1.2rem;
   padding: 0.2rem 0.12rem 0.4rem;
   font-weight: 700;
   color: #1a1a1a;
@@ -20,8 +19,7 @@
   text-align: center;
   letter-spacing: 0.05em;
   border: none;
-  background-color: rgba(31, 61, 77, 0.1);
-  background-image: linear-gradient(180deg, transparent 65%, rgba(31, 61, 77, 0.28) 65%);
+  border-bottom: 3px solid #dcebe3;
 }
 
 /* 二级 · 居中实心胶囊 */

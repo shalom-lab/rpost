@@ -45,7 +45,7 @@ export default function ArticlePage() {
 
   return (
     <article className="reader-article">
-      <Link className="reader-back" to={`/?id=${encodeURIComponent(id)}`}>
+      <Link className="reader-back" to={window.matchMedia("(max-width: 900px)").matches ? "/" : `/?id=${encodeURIComponent(id)}`}>
         ← 返回文章列表
       </Link>
       <ArticlePreview

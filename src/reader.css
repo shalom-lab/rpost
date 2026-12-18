@@ -118,3 +118,25 @@ button.view-tab{cursor:pointer;font:650 11px/1.2 Inter,"Segoe UI","Microsoft YaH
   .library-pane{position:static;max-height:none;overflow:visible}
   .library-pane .article-list{overflow:visible}
 }
+
+.mobile-back { display: none; }
+.library-pane .article-meta { font-size: 11px; color: #586c61; }
+.library-status-tabs button { font-size: 12px; }
+@media (max-width: 900px) {
+  .library-split.reading .library-pane,
+  .library-split:not(.reading) .library-detail { display: none; }
+  .mobile-back {
+    display: block;
+    align-self: flex-start;
+    padding: 14px 16px;
+    background: transparent;
+    border: 0;
+    color: #245f4a;
+    cursor: pointer;
+  }
+  .library-status-tabs { padding: 0 4px; }
+  .library-status-tabs button { padding-inline: 3px; gap: 3px; }
+  .library-pane .article-card h2 { white-space: normal; font-size: 15px; }
+  .library-detail .content-card { padding: 14px; }
+  .library-detail #markmuse { padding: 0; overflow-wrap: anywhere; }
+}
